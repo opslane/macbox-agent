@@ -1,6 +1,6 @@
 {
   "name": "macbox",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "A real Mac for your coding agent: build, test, run, and tap through iOS apps from any machine. CLI and MCP server.",
   "mcpName": "io.github.opslane/macbox",
   "bin": {
@@ -29,11 +29,11 @@
     "cursor",
     "agents"
   ],
-  "homepage": "https://macbox.build",
+  "homepage": "https://macbox.ai",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/opslane/macbox-agent.git"
   },
   "license": "MIT",
-  "author": "Opslane (https://macbox.build)"
+  "author": "Opslane (https://macbox.ai)"
 }
