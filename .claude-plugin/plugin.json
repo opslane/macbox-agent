@@ -1,18 +1,18 @@
 {
   "name": "macbox",
   "displayName": "macbox",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "description": "A real Mac for your coding agent: build, test, run, and tap through iOS apps on the iOS simulator, from any machine, including Linux and cloud sandboxes.",
   "author": {
     "name": "Opslane",
-    "url": "https://macbox.build"
+    "url": "https://macbox.ai"
   },
-  "homepage": "https://macbox.build",
+  "homepage": "https://macbox.ai",
   "repository": "https://github.com/opslane/macbox-agent",
   "license": "MIT",
   "keywords": ["ios", "xcode", "simulator", "swift", "mobile", "testing"],
   "icon": "./logo.png",
-  "documentationUrl": "https://api.macbox.build/guide/",
+  "documentationUrl": "https://macbox.ai/guide/",
   "supportUrl": "https://discord.gg/zukPCGsTnw",
   "userConfig": {
     "api_key": {

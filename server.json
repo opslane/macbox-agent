@@ -7,13 +7,13 @@
     "url": "https://github.com/opslane/macbox-agent",
     "source": "github"
   },
-  "websiteUrl": "https://macbox.build",
-  "version": "0.6.2",
+  "websiteUrl": "https://macbox.ai",
+  "version": "0.6.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "macbox",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "transport": {
         "type": "stdio"
       },
