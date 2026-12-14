@@ -1,0 +1,65 @@
+# Publishes the macbox npm package (npm/) with npm trusted publishing, then the MCP Registry
+# entry (server.json). No npm token: npm trusts this workflow file in this repo, set on
+# npmjs.com under the macbox package -> Settings -> Trusted Publisher.
+#
+# To release: bump the version in npm/package.json and both versions in server.json, merge,
+# then publish a GitHub release tagged v<version>. Or run it by hand:
+#   gh workflow run publish-npm.yml -R opslane/macbox-agent
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing and the MCP Registry's GitHub OIDC login
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - run: npm install -g npm@latest
+
+      - name: Check the versions agree
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          v=$(jq -r .version npm/package.json)
+          s=$(jq -r .version server.json)
+          p=$(jq -r '.packages[] | select(.registryType=="npm") | .version' server.json)
+          echo "npm/package.json $v, server.json $s, server.json package $p, release tag ${TAG:-none}"
+          if [ "$v" != "$s" ] || [ "$v" != "$p" ]; then
+            echo "::error::npm/package.json and server.json disagree on the version"; exit 1
+          fi
+          if [ -n "$TAG" ] && [ "$TAG" != "v$v" ]; then
+            echo "::error::release tag $TAG doesn't match version v$v"; exit 1
+          fi
+
+      # A re-run after the npm step succeeded but the registry step failed shouldn't fail here.
+      - name: Publish to npm
+        working-directory: npm
+        run: |
+          v=$(jq -r .version package.json)
+          if npm view "macbox@$v" version >/dev/null 2>&1; then
+            echo "macbox@$v is already on npm, skipping"
+          else
+            npm publish --access public
+          fi
+
+  mcp-registry:
+    needs: npm
+    uses: ./.github/workflows/publish-mcp-registry.yml

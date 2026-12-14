@@ -1,11 +1,12 @@
 # Publishes server.json to the official MCP Registry as io.github.opslane/macbox.
 # GitHub's OIDC token proves the run comes from an opslane repo, so no personal login or
-# org-membership check is involved. Run it by hand after publishing a new npm version:
-#   gh workflow run publish-mcp-registry.yml -R opslane/macbox-agent
+# org-membership check is involved. publish-npm.yml runs it after each npm publish; to run
+# it alone: gh workflow run publish-mcp-registry.yml -R opslane/macbox-agent
 name: Publish to MCP Registry
 
 on:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
