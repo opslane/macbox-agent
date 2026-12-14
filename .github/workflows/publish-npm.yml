@@ -1,6 +1,6 @@
 # Publishes the macbox npm package (npm/) with npm trusted publishing, then the MCP Registry
-# entry (server.json). No npm token: npm trusts this workflow file in this repo, set on
-# npmjs.com under the macbox package -> Settings -> Trusted Publisher.
+# entry (server.json). No npm token: npm trusts this workflow file in this repo, run in the
+# "npm" environment, set on npmjs.com under the macbox package -> Settings -> Trusted Publisher.
 #
 # To release: bump the version in npm/package.json and both versions in server.json, merge,
 # then publish a GitHub release tagged v<version>. Or run it by hand:
@@ -24,6 +24,9 @@ jobs:
   npm:
     # A prerelease would otherwise become npm's "latest".
     if: github.event_name != 'release' || !github.event.release.prerelease
+    # The npm environment only accepts main and v* tags, and npm's trusted publisher is set
+    # to require it, so a run from any other branch can't publish even with this file edited.
+    environment: npm
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
