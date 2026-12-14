@@ -22,9 +22,22 @@ concurrency:
 
 jobs:
   npm:
+    # A prerelease would otherwise become npm's "latest".
+    if: github.event_name != 'release' || !github.event.release.prerelease
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # Publish only what's merged: a manual run on another branch, or a release tag on a
+      # commit that isn't on main, would otherwise ship unreviewed code.
+      - name: Check the commit is on main
+        run: |
+          git fetch -q origin main
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$(git rev-parse --short HEAD) isn't on main; merge first"; exit 1
+          fi
 
       - uses: actions/setup-node@v4
         with:
