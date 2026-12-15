@@ -10,6 +10,7 @@ apps from Linux, a cloud sandbox, or WSL on Windows.</p>
 <a href="https://www.npmjs.com/package/macbox"><img src="https://img.shields.io/npm/v/macbox" alt="npm"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT"></a>
 <a href="https://discord.gg/zukPCGsTnw"><img src="https://img.shields.io/badge/discord-join-5865F2" alt="Discord"></a>
+<a href="https://glama.ai/mcp/servers/opslane/macbox-agent"><img src="https://glama.ai/mcp/servers/opslane/macbox-agent/badges/score.svg" alt="macbox MCP server on Glama" height="20"></a>
 </p>
 
 Coding agents run on Linux, and Xcode doesn't. So when an agent changes an iOS app it can't
