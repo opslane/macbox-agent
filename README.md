@@ -29,7 +29,7 @@ $ macbox run
 macbox: watch and drive it: https://…
 ```
 
-https://github.com/user-attachments/assets/a16b7dc7-6323-4e1a-ae8f-1b9eeb05ad41
+https://github.com/user-attachments/assets/f097334e-2a53-4f5b-b94d-eb5517c5d4f3
 
 - **Build and test:** `xcodebuild` and your XCTest and UI tests. The agent gets one PASS/FAIL
   line per test and the error lines, not the whole build log.
