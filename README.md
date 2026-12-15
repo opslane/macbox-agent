@@ -29,7 +29,7 @@ $ macbox run
 macbox: watch and drive it: https://…
 ```
 
-<p align="center"><img src="docs/demo.gif" width="720" alt="Claude Code builds a pixel-art iOS app with macbox, taps out a heart to test it, and the app keeps running on the live page"></p>
+https://github.com/user-attachments/assets/a16b7dc7-6323-4e1a-ae8f-1b9eeb05ad41
 
 - **Build and test:** `xcodebuild` and your XCTest and UI tests. The agent gets one PASS/FAIL
   line per test and the error lines, not the whole build log.
