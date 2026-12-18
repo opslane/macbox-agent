@@ -23,7 +23,7 @@ Start with the user action and an observable result. For a review, report findin
 
 ## Prove the behavior
 
-Use the project's existing test command when available. For a trusted checkout on a Mac, inspect destinations with `xcodebuild -scheme Shop -showdestinations` and select an installed simulator. Adapt this example to the workspace, shared scheme and actual XCTest identifier. Use `-project` for a standalone project.
+Use the project's existing test command when available. For a trusted checkout on a Mac, inspect destinations with `xcodebuild -workspace Shop.xcworkspace -scheme Shop -showdestinations` and select an installed simulator. Adapt this example to the workspace, shared scheme and actual XCTest identifier. Use `-project` for a standalone project.
 
 ```sh
 xcodebuild test -workspace Shop.xcworkspace -scheme Shop \
