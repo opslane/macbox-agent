@@ -9,7 +9,7 @@
     {
       "name": "macbox",
       "source": "./",
-      "description": "Build, test, run, and tap through iOS apps on a real Mac in the cloud"
+      "description": "Local iOS and macOS skills, remote builds and tests, and live iOS simulators"
     }
   ]
 }
