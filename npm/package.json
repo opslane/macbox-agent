@@ -1,6 +1,6 @@
 {
   "name": "macbox",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "A real Mac for your coding agent: build, test, run, and tap through iOS apps from any machine. CLI and MCP server.",
   "mcpName": "io.github.opslane/macbox",
   "bin": {
