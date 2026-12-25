@@ -1,0 +1,25 @@
+import { readFileSync } from 'node:fs';
+import { strict as assert } from 'node:assert';
+import test from 'node:test';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const github = read('README.md');
+const npm = read('npm/README.md');
+
+test('GitHub and npm explain the same monthly allowance and prepaid rate', () => {
+  const pricing = text => text.slice(text.indexOf('The [Free plan]'), text.indexOf('## Set up'));
+  assert.match(pricing(github), /100 Mac minutes a month/);
+  assert.match(pricing(github), /\$0\.10 per minute/);
+  assert.equal(pricing(npm), pricing(github));
+});
+
+test('the package, directory README and agent skill agree on iOS support', () => {
+  for (const text of [github, npm, read('skills/macbox/SKILL.md')]) {
+    assert.doesNotMatch(text, /Not yet: signing|No signing, no TestFlight/i);
+    assert.match(text, /React Native and Expo/);
+    assert.match(text, /macbox build --device-build/);
+    assert.match(text, /experimental [`]macbox sign[`]/i);
+    assert.match(text, /Upload the .*IPA to Apple separately/);
+    assert.match(text, /https:\/\/macbox\.ai\/docs\/testflight\//);
+  }
+});
