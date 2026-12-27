@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "macbox": {
-      "command": "npx",
-      "args": ["-y", "macbox", "mcp"]
+      "command": "macbox",
+      "args": ["mcp"]
     }
   }
 }
