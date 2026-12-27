@@ -4,7 +4,7 @@
 // The CLI is a single Go binary served from https://api.macbox.build/dl/. This wrapper
 // fetches the build for this OS and CPU, checks it against the published SHA256SUMS,
 // keeps it in ~/.macbox/bin/<version>/, and runs it with the same arguments, stdin,
-// stdout, and exit code. That makes `npx -y macbox mcp` work as an MCP server.
+// stdout, and exit code. With `mcp` as the argument, it runs as an MCP server.
 //
 // Everything the wrapper itself prints goes to stderr: on stdout, an MCP client expects
 // nothing but protocol messages.
