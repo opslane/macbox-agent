@@ -33,12 +33,13 @@ claude plugin marketplace add opslane/macbox-agent
 claude plugin install macbox@macbox
 ```
 
-**Any MCP client** (Codex, Cursor, Claude Desktop, VS Code, ...), with Node 18+:
+**Any MCP client** (Codex, Cursor, Claude Desktop, VS Code, ...). Install the CLI and
+log in first, as shown below:
 
 ```json
 {
   "mcpServers": {
-    "macbox": { "command": "npx", "args": ["-y", "macbox", "mcp"] }
+    "macbox": { "command": "macbox", "args": ["mcp"] }
   }
 }
 ```
