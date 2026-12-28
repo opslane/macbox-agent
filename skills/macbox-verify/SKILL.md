@@ -29,6 +29,9 @@ A check sends the project to a remote Mac and uses Mac minutes, so it needs appr
 - Nothing else does. Mentioning Macbox, asking what a check does or costs, or "check your work"
   isn't approval. Ask first; `macbox run --dry-run` lists what would be sent.
 
+When a check is off, skipped or refused, don't start a build, test, run or screenshot just to replace
+it. Say the change wasn't checked in the app. A build the work needs anyway is fine.
+
 Aim to finish within 5 Mac minutes, build included. That is a target for you, not a limit: Macbox
 keeps the app running, and using minutes, until you stop it or it reaches its normal limits. Never
 tell the user a check can't cost more. Ask before a second run or before ending an app that is
@@ -39,23 +42,33 @@ already running. If you can't ask, don't run, and say it wasn't checked.
 Write down the request before you test: the user's own words for what the app should show or do,
 with any later corrections. Leave out code, file names, guesses at the cause, and secrets.
 
+Tell the user in one sentence, without asking again: this uploads the project and uses Mac minutes.
+It never ends an app that is already running; the Mac refuses the check instead. An ordinary build,
+test or run started while the check is open can end it, as with any run, so don't start one.
+
 ```
 macbox run --verify 'Add a Tea button for $3.00. Undo puts everything back.'
 ```
 
-Single quotes keep `$` as typed. Write an apostrophe as `'\''`. Note the job ID it prints.
+Single quotes keep `$` as typed. Write an apostrophe as `'\''`. The job ID is printed before the
+build starts. Note it at once, with `macbox stop <job ID>`: you owe that stop however this ends.
 
-- Exit 1: the build failed, so nothing was checked. Exit 3: Macbox or the account; tell the user.
-- Exit 2 naming another job: an app is already running here. Ask before you stop it.
+- Exit 0: the app is open. Anything else: nothing was checked, and the last lines say why and
+  whether the app is still running. If it may be, stop that job.
+- Exit 1 is often a failed build, but also an app that opened and then left the screen. Exit 2:
+  nothing was started, because another app or job is in the way. Don't stop it without asking.
+  Exit 3: Macbox or the account, or the Mac is busy; tell the user, and don't keep retrying.
+  Never fall back to a plain `macbox run`: it can end the app that was in the way.
 
 Don't edit the project until step 3 is done. If the app needs a sign-in, use a test account and
 sign in before step 2. Never use real accounts or customer data: the pictures show the screen.
 
 ## 2. Get it checked
 
-Use a fresh subagent if you have them and your rules allow one here. It must start without this
-conversation: in Claude Code a new general-purpose agent, not a fork; in Codex a new agent
-without the conversation history; in Cursor a new subagent. Send only this, with the two blanks filled:
+If you have a tool that starts another agent, and no rule against using it here, use it: a check by
+an agent that knows the code is worth less. The new agent must start without this conversation: in
+Claude Code a new general-purpose agent, not a fork; in Codex a new agent without the conversation
+history; in Cursor a new subagent. Send only this, with the two blanks filled:
 
 ```
 Check a running iOS app against a request. Use only the screen.
@@ -70,7 +83,7 @@ Run only these commands, always with --job:
   macbox ui tap --label 'Exact label' --job <job ID>     or --id X, or x y
   macbox ui type 'text' --job <job ID>
   macbox ui swipe x1 y1 x2 y2 --job <job ID>
-Opening the app was step 1. Each command is one more step and prints "step N saved".
+Send one command at a time. Opening the app was step 1. Each command is one more step and prints "step N saved".
 You have 20 steps.
 
 1. Split the request into separate things to check.
@@ -90,9 +103,9 @@ result is "pass", "fail" or "inconclusive". List what you didn't try in not_test
 
 Never add the code, the diff, what you changed, a bug you suspect, or the result you expect.
 
-If you have no subagents, or your rules forbid them or need the user to ask for one, that's fine.
-This skill doesn't override those rules. Follow the same brief yourself and set `"by":"self"`.
-Do the same if the subagent never answers. Never call a self-check independent.
+This doesn't override a rule that forbids subagents or needs the user to ask for one. Then, or if you
+have no such tool or it never answers, follow the same brief yourself, set `"by":"self"`, and say in
+your reply, in one sentence, why this was a self-check. Never call a self-check independent.
 
 ## 3. Save the result
 
@@ -116,16 +129,31 @@ macbox stop <job ID>
 missing picture can't pass or fail; it becomes inconclusive. If the check is still going at 5
 minutes, stop there: save what you have and mark the rest inconclusive.
 
-Always stop the app, also when the build was interrupted, the subagent failed or never answered,
-or `verify` refused the JSON. Stop only the job you started, by its ID, never a plain
-`macbox stop`. If it doesn't say it stopped, run it once more. If the app is still running, tell the
-user it is using minutes and give them the exact command: `macbox stop <job ID>`.
+Always stop the app, also when the subagent failed or `verify` refused the JSON. Stop only your own
+job, by its ID, never a plain `macbox stop`. If it doesn't say it stopped, run it once more. If it is
+still running, tell the user it is using minutes and give them the command.
 
 ## 4. Show the user
 
-Put the report `macbox verify` printed in your reply: verdict first, with its before and after
-pictures, the steps, what wasn't tested, and the path to `report.html`. Keep Macbox's verdict and
-who decided it. If your chat can't show pictures, give their paths.
+Paste the whole report `macbox verify` printed into your final reply, as it is. Keep every line that
+starts with `![`, with its full path: that is what shows the picture. A list of file names, or links
+in place of `![`, shows the user nothing. Keep the steps, "Not tested" and who decided. Like this:
+
+```
+Undo doesn't put the total back. I haven't changed anything yet.
+
+## FAIL: 1 of 2 checks failed
+**Asked for:** Add a Tea button for $3.00. Undo puts everything back.
+Decided by a separate agent, as reported by the agent that ran this. ...
+### 2. FAIL: Undo puts everything back
+- Expected: The total is $178.50 again
+- Observed: Tea left the list, but the total stayed at $181.50
+![Before, step 3](/home/me/daybook/.macbox/verify/1798-7e51a0/03.png)
+![After, step 5](/home/me/daybook/.macbox/verify/1798-7e51a0/05.png)
+... then the rest of the report, to its last line
+```
+
+Only if you know this chat can't show local pictures, add their paths as well.
 
 - **FAIL:** say so. Fix it only if that is part of your task. Checking the fix needs a new run, so ask.
 - **INCONCLUSIVE:** say what is missing. It isn't a pass.
