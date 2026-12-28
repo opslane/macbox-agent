@@ -28,6 +28,9 @@ macbox stop                   # end the running app
 To check a flow works, `run`, then `ui describe` and act on what it shows; repeat.
 Share the live link privately with the user. Stop the session when finished.
 
+To verify a UI change and show the user pictures of it, use the macbox-verify skill. Use it when
+they ask, or when CLAUDE.md or AGENTS.md says "Automatic UI checks: on".
+
 Flags: `--scheme`, `--workspace`, `--project`, `--device "iPhone 17 Pro"`,
 `--only-testing Target/Class/test`, `--wait 5`, `--build <id>`, `--include path`,
 `--json`, `--dry-run`. See `macbox help`.
