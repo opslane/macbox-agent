@@ -158,4 +158,7 @@ Only if you know this chat can't show local pictures, add their paths as well.
 - **FAIL:** say so. Fix it only if that is part of your task. Checking the fix needs a new run, so ask.
 - **INCONCLUSIVE:** say what is missing. It isn't a pass.
 
-The report stays on this machine. Don't post, upload or share it unless the user asks.
+The report and pictures stay on this machine; show them by their local paths. Don't post, upload or
+send them anywhere, such as a pull request, an issue, a chat app, an image host or another AI service,
+unless the user names that place and says yes. Before you share, ask them to look through every
+picture: each shows the whole screen.
