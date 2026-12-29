@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.opslane/macbox-chat",
+  "title": "Macbox in chat",
+  "description": "Build a SwiftUI iPhone app on a cloud Mac and try it in a live simulator, right in chat.",
+  "version": "1.0.0",
+  "websiteUrl": "https://macbox.ai/docs/chat/",
+  "remotes": [{ "type": "streamable-http", "url": "https://api.macbox.ai/mcp" }]
+}
