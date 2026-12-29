@@ -1,11 +1,23 @@
-# Publishes server.json to the official MCP Registry as io.github.opslane/macbox.
+# Publishes one entry to the official MCP Registry:
+#   server.json       io.github.opslane/macbox, the npm command-line server (the default)
+#   server-chat.json  io.github.opslane/macbox-chat, the hosted server for ChatGPT and Claude
 # GitHub's OIDC token proves the run comes from an opslane repo, so no personal login or
-# org-membership check is involved. publish-npm.yml runs it after each npm publish; to run
-# it alone: gh workflow run publish-mcp-registry.yml -R opslane/macbox-agent
+# org-membership check is involved. publish-npm.yml runs it after each npm publish
+# with server.json. The registry rejects a version it already has, so bump "version" in
+# server-chat.json, merge, then run:
+#   gh workflow run publish-mcp-registry.yml -R opslane/macbox-agent -f file=server-chat.json
 name: Publish to MCP Registry
 
 on:
   workflow_dispatch:
+    inputs:
+      file:
+        description: Entry to publish
+        type: choice
+        options:
+          - server.json
+          - server-chat.json
+        default: server.json
   workflow_call:
 
 permissions:
@@ -33,4 +45,6 @@ jobs:
         run: ./mcp-publisher login github-oidc
 
       - name: Publish
-        run: ./mcp-publisher publish
+        env:
+          FILE: ${{ inputs.file || 'server.json' }}
+        run: ./mcp-publisher publish "$FILE"
