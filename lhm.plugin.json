@@ -403,23 +403,7 @@
       },
       "installationDetails": {
         "packageName": "macbox"
-      },
-      "systemDependencies": [
-        {
-          "name": "nodejs",
-          "type": "runtime",
-          "requiredVersion": ">=18",
-          "checkCommand": "node --version",
-          "versionParsingRequired": true,
-          "notes": "Node.js 18 or newer is required.",
-          "installInstructions": {
-            "macos": "brew install node",
-            "linux_debian": "sudo apt-get install -y nodejs npm",
-            "windows": "Install WSL, then install Node.js 18 or newer inside it. macbox does not run on Windows directly.",
-            "manual": "Download from https://nodejs.org/en/download/"
-          }
-        }
-      ]
+      }
     }
   ]
 }
