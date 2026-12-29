@@ -1,0 +1,425 @@
+{
+  "author": "Opslane",
+  "description": "A real Mac for your coding agent: build, test, run, and tap through iOS apps from any machine. CLI and MCP server.",
+  "homepage": "https://macbox.ai",
+  "identifier": "opslane-macbox-agent",
+  "name": "macbox",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "ios",
+    "xcode",
+    "simulator",
+    "claude-code",
+    "codex",
+    "cursor",
+    "agents"
+  ],
+  "tools": [
+    {
+      "name": "build",
+      "description": "Build the app in a folder on a remote Mac: for the iOS simulator, or for macOS if it is a Mac app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device_build": {
+            "description": "build only: a Release build for real iPhones, unsigned. Saves a zip of the .app in the folder's .macbox/out/ for the user to sign on their own machine (e.g. with rcodesign) and upload to TestFlight, so signing keys never leave it.",
+            "type": "boolean"
+          },
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          },
+          "include": {
+            "description": "Git-ignored paths to send anyway",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "platform": {
+            "description": "Only for an app that builds for both. A Mac-only app is found by itself",
+            "enum": [
+              "ios",
+              "macos"
+            ],
+            "type": "string"
+          },
+          "project": {
+            "description": ".xcodeproj path from the top of the git repo",
+            "type": "string"
+          },
+          "scheme": {
+            "description": "Picked for you when left out; a failed build lists the real ones",
+            "type": "string"
+          },
+          "workspace": {
+            "description": ".xcworkspace path from the top of the git repo, even when dir is a subfolder. Use it, not project, for CocoaPods",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "test",
+      "description": "Build and run the app's tests on a remote Mac: on a fresh iOS simulator, or on macOS for a Mac app. Returns one line per test.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "description": "Simulator name, like \"iPhone 17 Pro\"",
+            "type": "string"
+          },
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          },
+          "include": {
+            "description": "Git-ignored paths to send anyway",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "only_testing": {
+            "description": "TestTarget/TestClass or TestTarget/TestClass/testMethod",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "platform": {
+            "description": "Only for an app that builds for both. A Mac-only app is found by itself",
+            "enum": [
+              "ios",
+              "macos"
+            ],
+            "type": "string"
+          },
+          "project": {
+            "description": ".xcodeproj path from the top of the git repo",
+            "type": "string"
+          },
+          "scheme": {
+            "description": "Picked for you when left out; a failed build lists the real ones",
+            "type": "string"
+          },
+          "workspace": {
+            "description": ".xcworkspace path from the top of the git repo, even when dir is a subfolder. Use it, not project, for CocoaPods",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "screenshot",
+      "description": "Launch the last build (on an iOS simulator, or on the Mac for a Mac app) and return a screenshot. If a run session is live in this folder and no options are given, returns its screen instead, without ending it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "build_id": {
+            "description": "screenshot: which build to launch",
+            "type": "string"
+          },
+          "device": {
+            "description": "Simulator name, like \"iPhone 17 Pro\"",
+            "type": "string"
+          },
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          },
+          "include": {
+            "description": "Git-ignored paths to send anyway",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "platform": {
+            "description": "Only for an app that builds for both. A Mac-only app is found by itself",
+            "enum": [
+              "ios",
+              "macos"
+            ],
+            "type": "string"
+          },
+          "project": {
+            "description": ".xcodeproj path from the top of the git repo",
+            "type": "string"
+          },
+          "scheme": {
+            "description": "Picked for you when left out; a failed build lists the real ones",
+            "type": "string"
+          },
+          "wait_seconds": {
+            "description": "Seconds to wait after launch (zero or omitted uses 3)",
+            "maximum": 60,
+            "minimum": 0,
+            "type": "number"
+          },
+          "workspace": {
+            "description": ".xcworkspace path from the top of the git repo, even when dir is a subfolder. Use it, not project, for CocoaPods",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "run",
+      "description": "Build the app and launch it on a simulator that stays running (a Mac app runs on the Mac itself), so you can use it: describe, tap, type, swipe, look. Returns what is on screen and a browser link where a person can watch and drive it live. Ends with stop, a new build or test, or 10 idle minutes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "description": "Simulator name, like \"iPhone 17 Pro\"",
+            "type": "string"
+          },
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          },
+          "include": {
+            "description": "Git-ignored paths to send anyway",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "platform": {
+            "description": "Only for an app that builds for both. A Mac-only app is found by itself",
+            "enum": [
+              "ios",
+              "macos"
+            ],
+            "type": "string"
+          },
+          "project": {
+            "description": ".xcodeproj path from the top of the git repo",
+            "type": "string"
+          },
+          "scheme": {
+            "description": "Picked for you when left out; a failed build lists the real ones",
+            "type": "string"
+          },
+          "wait_seconds": {
+            "description": "Seconds to wait after launch (zero or omitted uses 3)",
+            "maximum": 60,
+            "minimum": 0,
+            "type": "number"
+          },
+          "workspace": {
+            "description": ".xcworkspace path from the top of the git repo, even when dir is a subfolder. Use it, not project, for CocoaPods",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "describe",
+      "description": "In the running app (after run): every element on screen, one per line, with its label, id, and frame in points.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "tap",
+      "description": "In the running app: give an id (preferred), a label, or both x and y in points.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          },
+          "id": {
+            "description": "The element's accessibility id, from describe",
+            "type": "string"
+          },
+          "label": {
+            "description": "The element's label, from describe",
+            "type": "string"
+          },
+          "x": {
+            "description": "Points from the left",
+            "type": "number"
+          },
+          "y": {
+            "description": "Points from the top",
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "type",
+      "description": "In the running app: type text into the focused field. Tap the field first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "swipe",
+      "description": "In the running app: swipe from x, y to x2, y2 (points). To scroll down, swipe up. In a Mac app this scrolls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          },
+          "x": {
+            "description": "Points from the left",
+            "type": "number"
+          },
+          "x2": {
+            "type": "number"
+          },
+          "y": {
+            "description": "Points from the top",
+            "type": "number"
+          },
+          "y2": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "x2",
+          "y2"
+        ]
+      }
+    },
+    {
+      "name": "press_button",
+      "description": "In the running app: press a hardware button: home, lock, side, siri. Not for Mac apps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "button": {
+            "enum": [
+              "home",
+              "lock",
+              "side",
+              "siri"
+            ],
+            "type": "string"
+          },
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "button"
+        ]
+      }
+    },
+    {
+      "name": "look",
+      "description": "In the running app: a picture of the screen right now.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "stop",
+      "description": "End the running app session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "report_problem",
+      "description": "Tell the macbox team about a problem with macbox itself (not a bug in the app's code): a tool that keeps failing, a Mac that seems stuck, confusing output. Include what you tried. A person reads every report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dir": {
+            "description": "Folder of the app (absolute path). Defaults to the current folder. If you are working in another folder, like a git worktree, pass it.",
+            "type": "string"
+          },
+          "text": {
+            "description": "What went wrong and what you tried",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    }
+  ],
+  "version": "0.9.0",
+  "authorUrl": "https://macbox.ai",
+  "icon": "https://raw.githubusercontent.com/opslane/macbox-agent/main/logo.png",
+  "deploymentOptions": [
+    {
+      "installationMethod": "npm",
+      "isRecommended": true,
+      "description": "Run the macbox MCP server with npx. Needs Node.js 18 or newer on macOS or Linux (on Windows, use WSL). Sign in first with `npx -y macbox login`, or set the MACBOX_API_KEY environment variable. The server starts and lists its tools without signing in, but builds, tests and app sessions need an account and use Mac minutes.",
+      "connection": {
+        "type": "stdio",
+        "command": "npx",
+        "args": [
+          "-y",
+          "macbox",
+          "mcp"
+        ]
+      },
+      "installationDetails": {
+        "packageName": "macbox"
+      },
+      "systemDependencies": [
+        {
+          "name": "nodejs",
+          "type": "runtime",
+          "requiredVersion": ">=18",
+          "checkCommand": "node --version",
+          "versionParsingRequired": true,
+          "notes": "Node.js 18 or newer is required.",
+          "installInstructions": {
+            "macos": "brew install node",
+            "linux_debian": "sudo apt-get install -y nodejs npm",
+            "windows": "Install WSL, then install Node.js 18 or newer inside it. macbox does not run on Windows directly.",
+            "manual": "Download from https://nodejs.org/en/download/"
+          }
+        }
+      ]
+    }
+  ]
+}
