@@ -12,10 +12,10 @@ any machine, including Linux boxes and cloud agent sandboxes.
   type, and swipe, so your agent can check its own work.
 - **Watch live:** every running app gets a browser link where you can watch and use it too.
 
-New accounts get a [one-time trial](https://macbox.ai/#pricing) of **30 free Mac minutes**.
-No card needed. Trial minutes never expire or refill. Each job rounds down to
-whole minutes, so a 67-second test uses one minute. After the trial, choose
-Pro ($20/month for 400 minutes) or Max ($100/month for 5,000 minutes).
+Your first **30 minutes of Mac time** are free. No credit card required.
+These minutes never expire or renew. We round each job down to whole minutes,
+so a 67-second test uses one minute. When you run out, [choose a plan](https://macbox.ai/#pricing)
+to keep going. Pro costs $20/month for 400 minutes and Max costs $100/month for 5,000.
 
 ## Set up
 
