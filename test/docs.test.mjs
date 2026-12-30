@@ -6,10 +6,10 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const github = read('README.md');
 const npm = read('npm/README.md');
 
-test('GitHub and npm explain the same monthly allowance and prepaid rate', () => {
-  const pricing = text => text.slice(text.indexOf('The [Free plan]'), text.indexOf('## Set up'));
-  assert.match(pricing(github), /100 Mac minutes a month/);
-  assert.match(pricing(github), /\$0\.10 per minute/);
+test('GitHub and npm explain the same one-time trial and subscriptions', () => {
+  const pricing = text => text.slice(text.indexOf('New accounts get'), text.indexOf('## Set up'));
+  assert.match(pricing(github), /30 free Mac minutes/);
+  assert.match(pricing(github), /never expire or refill/);
   assert.equal(pricing(npm), pricing(github));
 });
 
