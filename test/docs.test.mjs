@@ -7,9 +7,9 @@ const github = read('README.md');
 const npm = read('npm/README.md');
 
 test('GitHub and npm explain the same one-time trial and subscriptions', () => {
-  const pricing = text => text.slice(text.indexOf('New accounts get'), text.indexOf('## Set up'));
-  assert.match(pricing(github), /30 free Mac minutes/);
-  assert.match(pricing(github), /never expire or refill/);
+  const pricing = text => text.slice(text.indexOf('Your first **30 minutes'), text.indexOf('## Set up'));
+  assert.match(pricing(github), /30 minutes of Mac time\*\* are free\. No credit card required/);
+  assert.match(pricing(github), /never expire or renew/);
   assert.equal(pricing(npm), pricing(github));
 });
 
