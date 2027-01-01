@@ -13,6 +13,8 @@ Use local skills on your machine and run builds and tests on a remote Mac.</p>
 <a href="https://glama.ai/mcp/servers/opslane/macbox-agent"><img src="https://glama.ai/mcp/servers/opslane/macbox-agent/badges/score.svg" alt="macbox MCP server on Glama" height="20"></a>
 </p>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-opslane-macbox-agent-64c6dbe4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-opslane-macbox-agent-64c6dbe4)
+
 ## Free Apple development skills
 
 Use these skills with an existing Xcode checkout, a CI log or source files on Linux or Windows.

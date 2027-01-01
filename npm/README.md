@@ -2,6 +2,8 @@
 
 # macbox
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-opslane-macbox-agent-64c6dbe4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-opslane-macbox-agent-64c6dbe4)
+
 **A real Mac for your coding agent.** macbox lets Claude Code, Codex, Cursor, or any MCP
 client build, test, run, and tap through native iOS apps on a real Mac in the cloud, from
 any machine, including Linux boxes and cloud agent sandboxes.
