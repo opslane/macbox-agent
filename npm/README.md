@@ -21,7 +21,7 @@ to keep going. Pro costs $20/month for 400 minutes and Max costs $100/month for 
 
 The quickest way: tell your agent
 
-> Set up macbox by following https://macbox.ai/guide/
+> Set up macbox by following https://api.macbox.ai/guide/
 
 Or pick your client:
 
@@ -98,7 +98,7 @@ including new files that Git does not ignore. Check for secrets in `.xcconfig`
 files, which can be included even when ignored. [Review the upload rules](https://macbox.ai/docs/projects/#review-the-upload).
 Keep the live simulator link private and run `macbox stop` when finished.
 
-Full guide: https://macbox.ai/guide/ · Questions: [Discord](https://discord.gg/zukPCGsTnw)
+Full guide: https://api.macbox.ai/guide/ · Questions: [Discord](https://discord.gg/zukPCGsTnw)
 
 ## This repository
 
