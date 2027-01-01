@@ -46,7 +46,7 @@ log in first, as shown below:
 **The CLI** (macOS, Linux or Windows through WSL):
 
 ```sh
-curl -fsSL https://macbox.ai/install.sh | sh
+curl -fsSL https://api.macbox.ai/install.sh | sh
 macbox login
 macbox setup      # installs the skill for Claude Code and Codex, and notes in CLAUDE.md / AGENTS.md
 ```
@@ -103,7 +103,7 @@ Full guide: https://macbox.ai/guide/ · Questions: [Discord](https://discord.gg/
 ## This repository
 
 The open parts of macbox: the Claude Code plugin (`.claude-plugin/`, `skills/`, `.mcp.json`),
-the `macbox` npm package (`npm/`, which downloads the CLI from api.macbox.build and checks
+the `macbox` npm package (`npm/`, which downloads the CLI from api.macbox.ai and checks
 it against the published SHA256SUMS), and the MCP Registry entry (`server.json`). The macbox
 service itself runs on our Macs.
 

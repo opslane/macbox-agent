@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // macbox on npm: runs the macbox CLI, downloading it on first use.
 //
-// The CLI is a single Go binary served from https://api.macbox.build/dl/. This wrapper
+// The CLI is a single Go binary served from https://api.macbox.ai/dl/. This wrapper
 // fetches the build for this OS and CPU, checks it against the published SHA256SUMS,
 // keeps it in ~/.macbox/bin/<version>/, and runs it with the same arguments, stdin,
 // stdout, and exit code. With `mcp` as the argument, it runs as an MCP server.
@@ -16,7 +16,7 @@ const os = require("os");
 const path = require("path");
 const { spawn } = require("child_process");
 
-const BASE = process.env.MACBOX_DOWNLOAD_URL || "https://api.macbox.build/dl";
+const BASE = process.env.MACBOX_DOWNLOAD_URL || "https://api.macbox.ai/dl";
 const HOME = process.env.MACBOX_HOME || path.join(os.homedir(), ".macbox");
 const BIN_DIR = path.join(HOME, "bin");
 
