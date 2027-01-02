@@ -2,7 +2,7 @@
 
 An iOS 17 SwiftUI app starts at **Count: 0**. Tap **Add one** and the label changes
 to **Count: 1**. The UI test checks both states. You need Git and the
-[macbox CLI](https://macbox.ai/guide/). XcodeGen runs on the remote Mac.
+[macbox CLI](https://api.macbox.ai/guide/). XcodeGen runs on the remote Mac.
 
 ## Check the upload locally
 

@@ -10,7 +10,7 @@ what happened. Macbox records the screens and works out the verdict. It doesn't 
 
 This needs the `macbox` CLI, 0.8.0 or newer (`macbox version`), in a shell. The macbox MCP tools
 don't record a check. If the CLI is missing, old or logged out, tell the user and point them to
-https://macbox.ai/guide/.
+https://api.macbox.ai/guide/.
 
 ## Should you run one?
 

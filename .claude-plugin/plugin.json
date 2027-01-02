@@ -12,7 +12,7 @@
   "license": "MIT",
   "keywords": ["ios", "macos", "xcode", "simulator", "swift", "mobile", "testing"],
   "icon": "./logo.png",
-  "documentationUrl": "https://macbox.ai/guide/",
+  "documentationUrl": "https://api.macbox.ai/guide/",
   "supportUrl": "https://discord.gg/zukPCGsTnw",
   "userConfig": {
     "api_key": {

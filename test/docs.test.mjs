@@ -23,3 +23,10 @@ test('the package, directory README and agent skill agree on iOS support', () =>
     assert.match(text, /https:\/\/macbox\.ai\/docs\/testflight\//);
   }
 });
+
+test('fresh installs and the npm wrapper use the customer API origin', () => {
+  for (const text of [github, npm]) assert.ok(text.includes("https://api.macbox.ai/install.sh"));
+  const wrapper = read("npm/bin/macbox.js");
+  assert.ok(wrapper.includes('process.env.MACBOX_DOWNLOAD_URL || "https://api.macbox.ai/dl"'));
+  assert.ok(!wrapper.includes("api.macbox.build"));
+});

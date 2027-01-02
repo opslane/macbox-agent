@@ -66,7 +66,7 @@ to keep going. Pro costs $20/month for 400 minutes and Max costs $100/month for 
 
 The quickest way: tell your agent
 
-> Set up macbox by following https://macbox.ai/guide/
+> Set up macbox by following https://api.macbox.ai/guide/
 
 Or pick your client:
 
@@ -98,7 +98,7 @@ log in first, as shown below:
 **The CLI** (macOS, Linux or Windows through WSL):
 
 ```sh
-curl -fsSL https://macbox.ai/install.sh | sh
+curl -fsSL https://api.macbox.ai/install.sh | sh
 macbox login
 macbox setup      # installs the skill for Claude Code and Codex, and notes in CLAUDE.md / AGENTS.md
 ```
@@ -159,12 +159,12 @@ including new files that Git does not ignore. Check for secrets in `.xcconfig`
 files, which can be included even when ignored. [Review the upload rules](https://macbox.ai/docs/projects/#review-the-upload).
 Keep the live simulator link private and run `macbox stop` when finished.
 
-Full guide: https://macbox.ai/guide/ · Questions: [Discord](https://discord.gg/zukPCGsTnw)
+Full guide: https://api.macbox.ai/guide/ · Questions: [Discord](https://discord.gg/zukPCGsTnw)
 
 ## This repository
 
 The open parts of macbox: the Claude Code plugin (`.claude-plugin/`, `skills/`, `.mcp.json`),
-the `macbox` npm package (`npm/`, which downloads the CLI from api.macbox.build and checks
+the `macbox` npm package (`npm/`, which downloads the CLI from api.macbox.ai and checks
 it against the published SHA256SUMS), and the MCP Registry entry (`server.json`). The macbox
 service itself runs on our Macs.
 
